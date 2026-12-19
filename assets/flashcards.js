@@ -22,7 +22,7 @@ function fail(){
 fetch('lesson.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(data){
   shell(data);
   var IMG={};
-  data.words.forEach(function(w){IMG[w.id]='img/'+(w.img||w.id+'.jpg')});
+  if(data.images!==false)data.words.forEach(function(w){IMG[w.id]='img/'+(w.img||w.id+'.jpg')});
   run(data,IMG);
 }).catch(fail);
 
@@ -34,6 +34,7 @@ const WORDS=DATA.words.map(w=>Object.assign({},w,{t:w.group}));
 const BY=Object.fromEntries(WORDS.map(w=>[w.id,w]));
 const app=document.getElementById('app');
 const GROUPS=DATA.groups||[];
+const HASIMG=DATA.images!==false;
 
 /* helpers */
 const $=(s,r=document)=>r.querySelector(s);
@@ -81,11 +82,17 @@ function speechCancel(){try{if(canSpeak)speechSynthesis.cancel()}catch(e){}}
 function show(html){app.innerHTML=html;window.scrollTo({top:0})}
 
 /* home */
-const MODES=[
+const MODES=HASIMG?[
   {id:'flash',title:'Флешкартки',desc:'Переверни картку, послухай слово й запам’ятай'},
   {id:'photo',title:'Що на фото?',desc:'Подивись на фото й обери англійське слово'},
   {id:'pic',title:'Знайди картинку',desc:'Прочитай слово й обери правильне фото'},
   {id:'match',title:'Пари',desc:'Поєднай фото зі словом якомога швидше'}
+]:[
+  {id:'flash',title:'Флешкартки',desc:'Прочитай і послухай слово, переверни картку й перевір переклад'},
+  {id:'tr',title:'Обери переклад',desc:'Прочитай англійське слово й обери переклад'},
+  {id:'word',title:'Знайди слово',desc:'Прочитай переклад й обери англійське слово'},
+  {id:'listen',title:'Послухай і обери',desc:'Послухай слово й обери, як воно пишеться'},
+  {id:'match',title:'Пари',desc:'Поєднай слово з перекладом якомога швидше'}
 ];
 function home(){
   const best=store.get(K_BEST,{});
@@ -111,7 +118,7 @@ function home(){
   if(r)r.addEventListener('click',()=>{known=new Set();saveKnown();store.set(K_BEST,{});home()});
 }
 function start(mode){
-  ({flash:flashcards,photo:()=>runQuiz(photoQuiz()),pic:()=>runQuiz(picQuiz()),match:matchGame})[mode]();
+  ({flash:flashcards,photo:()=>runQuiz(photoQuiz()),pic:()=>runQuiz(picQuiz()),tr:()=>runQuiz(trQuiz()),word:()=>runQuiz(wordQuiz()),listen:()=>runQuiz(listenQuiz()),match:matchGame})[mode]();
 }
 
 /* flashcards */
@@ -133,8 +140,9 @@ function flashcards(filter='all',idsOverride){
       <div class="bar" style="margin-bottom:20px"><i style="width:${i/ids.length*100}%"></i></div>
       <div class="flip" id="flip">
         <div class="flip-btn" id="flipBtn" role="button" tabindex="0" aria-label="Перевернути картку">
-          <div class="face front"><img src="${IMG[w.id]}" alt=""><span class="hint">Натисни, щоб перевернути</span></div>
-          <div class="face back"><div class="w">${w.en}</div><div class="u">${w.uk}</div>${speakBtn(w.en,'Послухати слово '+w.en)}</div>
+          ${HASIMG?`<div class="face front"><img src="${IMG[w.id]}" alt=""><span class="hint">Натисни, щоб перевернути</span></div>
+          <div class="face back"><div class="w">${w.en}</div><div class="u">${w.uk}</div>${speakBtn(w.en,'Послухати слово '+w.en)}</div>`:`<div class="face front text"><div class="w">${w.en}</div>${speakBtn(w.en,'Послухати слово '+w.en)}<span class="hint">Натисни, щоб перевернути</span></div>
+          <div class="face back"><div class="w">${w.uk}</div><div class="u">${w.en}</div></div>`}
         </div>
       </div>
       <div class="flip-actions">
@@ -144,7 +152,7 @@ function flashcards(filter='all',idsOverride){
     bindMenu();bindSay(app);
     const flipIt=()=>{
       const f=$('#flip');f.classList.toggle('flipped');
-      if(f.classList.contains('flipped'))speak(w.en);
+      if(HASIMG&&f.classList.contains('flipped'))speak(w.en);
     };
     $('#flipBtn').addEventListener('click',flipIt);
     $('#flipBtn').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flipIt()}});
@@ -190,6 +198,40 @@ function photoQuiz(){
   }));
   return {mode:'photo',title:'Що на фото?',qs};
 }
+function trQuiz(){
+  const qs=sample(WORDS,Math.min(10,WORDS.length)).map(w=>({
+    id:w.id,
+    prompt:`<div class="ask">Обери переклад</div><div class="word">${w.en}${speakBtn(w.en,'Послухати слово '+w.en)}</div>`,
+    opts:shuffle([w,...distractors(w,3)]).map(x=>({html:x.uk,ok:x.id===w.id})),
+    said:w.en,
+    good:`Правильно! <b>${w.en}</b> — ${w.uk}`,
+    bad:`<b>${w.en}</b> — ${w.uk}`
+  }));
+  return {mode:'tr',title:'Обери переклад',qs};
+}
+function wordQuiz(){
+  const qs=sample(WORDS,Math.min(10,WORDS.length)).map(w=>({
+    id:w.id,
+    prompt:`<div class="ask">Як англійською</div><div class="word">${w.uk}</div>`,
+    opts:shuffle([w,...distractors(w,3)]).map(x=>({html:x.en,ok:x.id===w.id})),
+    said:w.en,
+    good:`Правильно! <b>${w.en}</b> — ${w.uk}`,
+    bad:`<b>${w.en}</b> — ${w.uk}`
+  }));
+  return {mode:'word',title:'Знайди слово',qs};
+}
+function listenQuiz(){
+  const qs=sample(WORDS,Math.min(10,WORDS.length)).map(w=>({
+    id:w.id,
+    prompt:`<div class="ask">Послухай слово й обери, як воно пишеться</div><div class="word">${speakBtn(w.en,'Послухати слово ще раз')}</div>`,
+    autoSay:w.en,
+    opts:shuffle([w,...distractors(w,3)]).map(x=>({html:x.en,ok:x.id===w.id})),
+    said:w.en,
+    good:`Правильно! <b>${w.en}</b> — ${w.uk}`,
+    bad:`Це було <b>${w.en}</b> — ${w.uk}`
+  }));
+  return {mode:'listen',title:'Послухай і обери',qs};
+}
 function picQuiz(){
   const qs=sample(WORDS,10).map(w=>({
     id:w.id,
@@ -217,6 +259,7 @@ function runQuiz(cfg,isRetry){
       </div>`);
     bindMenu();bindSay(app);
     $$('.opt').forEach(b=>b.addEventListener('click',()=>answer(+b.dataset.k)));
+    if(q.autoSay)setTimeout(()=>speak(q.autoSay),250);
   }
   function answer(k){
     const q=qs[i];const o=q.opts[k];
@@ -269,15 +312,15 @@ function runQuiz(cfg,isRetry){
 /* match */
 function matchGame(){
   const picked=sample(WORDS,6);
-  const tiles=shuffle(picked.flatMap(w=>[{id:w.id,kind:'img'},{id:w.id,kind:'txt'}]));
+  const tiles=shuffle(picked.flatMap(w=>[{id:w.id,kind:HASIMG?'img':'uk'},{id:w.id,kind:'txt'}]));
   let sel=null,tries=0,found=0,lock=false;
   function draw(){
     show(`
       ${topbar('Пари',`Знайдено ${found} з${NB}6`)}
       <div class="bar" style="margin-bottom:18px"><i style="width:${found/6*100}%"></i></div>
-      <div class="q"><p style="margin:0 0 14px;text-align:center;font-weight:500">Поєднай фото зі словом</p>
+      <div class="q"><p style="margin:0 0 14px;text-align:center;font-weight:500">${HASIMG?'Поєднай фото зі словом':'Поєднай слово з перекладом'}</p>
         <div class="mgrid" id="g">
-          ${tiles.map((t,k)=>`<button type="button" class="tile" data-k="${k}"${t.kind==='img'?' aria-label="Фото"':''}>${t.kind==='img'?`<img src="${IMG[t.id]}" alt="">`:BY[t.id].en}</button>`).join('')}
+          ${tiles.map((t,k)=>`<button type="button" class="tile${t.kind==='uk'?' uk':''}" data-k="${k}"${t.kind==='img'?' aria-label="Фото"':''}>${t.kind==='img'?`<img src="${IMG[t.id]}" alt="">`:t.kind==='uk'?BY[t.id].uk:BY[t.id].en}</button>`).join('')}
         </div>
       </div>`);
     bindMenu();

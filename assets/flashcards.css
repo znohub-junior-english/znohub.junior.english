@@ -150,3 +150,10 @@ main{max-width:900px;margin:0 auto;padding:24px 20px 56px}
 .loading{color:var(--grey);padding:40px 0;text-align:center}
 .err{background:var(--mist);border-radius:22px;padding:22px;color:var(--grey)}
 
+.face.front.text{text-align:center}
+.face.front.text .w{font-size:clamp(40px,10vw,58px);font-weight:700;color:var(--blue);letter-spacing:-0.02em;line-height:1.05}
+.face.front.text .speak{color:var(--blue)}
+.face.front.text .speak:hover{background:var(--white)}
+.q-prompt .word .speak:only-child{width:76px;height:76px}
+.q-prompt .word .speak:only-child svg{width:36px;height:36px}
+.tile.uk{background:var(--mist);color:var(--ink);font-weight:500}
