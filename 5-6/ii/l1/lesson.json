@@ -1,0 +1,120 @@
+{
+  "id": "5-6-ii-l1",
+  "title": "У світі хвостів і лап",
+  "course": "English Core",
+  "type": "Vocabulary",
+  "groups": [
+    {
+      "id": "a",
+      "label": "Тварини"
+    },
+    {
+      "id": "b",
+      "label": "Частини тіла"
+    }
+  ],
+  "words": [
+    {
+      "id": "bear",
+      "en": "bear",
+      "uk": "ведмідь",
+      "group": "a"
+    },
+    {
+      "id": "duck",
+      "en": "duck",
+      "uk": "качка",
+      "group": "a"
+    },
+    {
+      "id": "hippo",
+      "en": "hippo",
+      "uk": "бегемот",
+      "group": "a"
+    },
+    {
+      "id": "monkey",
+      "en": "monkey",
+      "uk": "мавпа",
+      "group": "a"
+    },
+    {
+      "id": "crocodile",
+      "en": "crocodile",
+      "uk": "крокодил",
+      "group": "a"
+    },
+    {
+      "id": "eagle",
+      "en": "eagle",
+      "uk": "орел",
+      "group": "a"
+    },
+    {
+      "id": "horse",
+      "en": "horse",
+      "uk": "кінь",
+      "group": "a"
+    },
+    {
+      "id": "mouse",
+      "en": "mouse",
+      "uk": "миша",
+      "group": "a"
+    },
+    {
+      "id": "whale",
+      "en": "whale",
+      "uk": "кит",
+      "group": "a"
+    },
+    {
+      "id": "donkey",
+      "en": "donkey",
+      "uk": "віслюк",
+      "group": "a"
+    },
+    {
+      "id": "giraffe",
+      "en": "giraffe",
+      "uk": "жирафа",
+      "group": "a"
+    },
+    {
+      "id": "lion",
+      "en": "lion",
+      "uk": "лев",
+      "group": "a"
+    },
+    {
+      "id": "parrot",
+      "en": "parrot",
+      "uk": "папуга",
+      "group": "a"
+    },
+    {
+      "id": "snake",
+      "en": "snake",
+      "uk": "змія",
+      "group": "a"
+    },
+    {
+      "id": "tail",
+      "en": "tail",
+      "uk": "хвіст",
+      "group": "b"
+    },
+    {
+      "id": "feathers",
+      "en": "feathers",
+      "uk": "пір’я",
+      "group": "b"
+    },
+    {
+      "id": "fur",
+      "en": "fur",
+      "uk": "хутро",
+      "group": "b"
+    }
+  ]
+}
