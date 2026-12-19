@@ -1,0 +1,206 @@
+{
+  "id": "5-6-ii-l6",
+  "title": "День, коли Том усе прибрав",
+  "course": "English Core",
+  "type": "Grammar",
+  "kind": "grammar",
+  "images": false,
+  "rules": [
+    {
+      "title": "Past Simple",
+      "hint": "минулий простий час",
+      "text": "Дії, що відбулися й завершилися в минулому<br>підмет + дієслово + <b>-ed</b>",
+      "examples": [
+        "Tom washed all the dishes.",
+        "Tom cooked dinner for his family."
+      ]
+    },
+    {
+      "title": "Spelling: -y → -ied",
+      "hint": "приголосний звук + y",
+      "text": "Змінюємо <b>y</b> на <b>i</b> та додаємо <b>-ed</b><br>tidy → tidied, study → studied",
+      "examples": [
+        "Tom tidied his desk."
+      ]
+    },
+    {
+      "title": "Але! голосний звук + y",
+      "hint": "play, stay",
+      "text": "<b>y</b> не змінюється, просто додаємо <b>-ed</b><br>play → played",
+      "examples": [
+        "We played football yesterday."
+      ]
+    },
+    {
+      "title": "Time markers",
+      "hint": "слова-маркери минулого часу",
+      "text": "<b>yesterday</b> — учора<br><b>last</b> … — минулого …<br>… <b>ago</b> — … тому<br><b>in</b> + рік — у … році",
+      "examples": [
+        "I cleaned my room yesterday.",
+        "I tidied my room two hours ago.",
+        "We visited London in 2020."
+      ]
+    },
+    {
+      "title": "Watch out!",
+      "hint": "типові помилки",
+      "text": "<b>I cleaned</b>, не I clean — дія вже відбулася<br><b>washed</b>, не washd<br><b>tidied</b>, не tidyed<br><b>cooked</b>, не cookied",
+      "examples": [
+        "I cleaned my room."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "q": "Tom ___ all the dishes.",
+      "options": [
+        "washed",
+        "wash",
+        "washd"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Tom ___ dinner for his family.",
+      "options": [
+        "cooked",
+        "cookied",
+        "cook"
+      ],
+      "a": 0,
+      "explain": "cook закінчується не на y — просто додаємо -ed"
+    },
+    {
+      "q": "Tom ___ his bedroom.",
+      "options": [
+        "cleaned",
+        "cleanned",
+        "clean"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Tom ___ the living room.",
+      "options": [
+        "vacuumed",
+        "vacuum",
+        "vacuumied"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Tom ___ his desk.",
+      "options": [
+        "tidied",
+        "tidyed",
+        "tidy"
+      ],
+      "a": 0,
+      "explain": "приголосний звук + y → -ied"
+    },
+    {
+      "q": "She ___ English yesterday.",
+      "options": [
+        "studied",
+        "studyed",
+        "study"
+      ],
+      "a": 0
+    },
+    {
+      "q": "We ___ football yesterday.",
+      "options": [
+        "played",
+        "plaied",
+        "play"
+      ],
+      "a": 0,
+      "explain": "голосний звук + y — просто додаємо -ed"
+    },
+    {
+      "q": "I cleaned my room ___.",
+      "options": [
+        "yesterday",
+        "tomorrow"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Tom washed the dishes ___ Sunday.",
+      "options": [
+        "last",
+        "ago"
+      ],
+      "a": 0
+    },
+    {
+      "q": "I tidied my room two hours ___.",
+      "options": [
+        "ago",
+        "last"
+      ],
+      "a": 0
+    },
+    {
+      "q": "We visited London ___ 2020.",
+      "options": [
+        "in",
+        "on",
+        "at"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Last week I ___ my grandma.",
+      "options": [
+        "visited",
+        "visit",
+        "visitied"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Yesterday morning I ___ my room.",
+      "options": [
+        "cleaned",
+        "clean"
+      ],
+      "a": 0,
+      "explain": "дія вже відбулася — додаємо -ed"
+    }
+  ],
+  "sentences": [
+    {
+      "en": "Tom washed all the dishes.",
+      "uk": "Том помив увесь посуд"
+    },
+    {
+      "en": "Tom cooked dinner for his family.",
+      "uk": "Том приготував вечерю для сім’ї"
+    },
+    {
+      "en": "Tom cleaned his bedroom.",
+      "uk": "Том прибрав у спальні"
+    },
+    {
+      "en": "Tom tidied his desk.",
+      "uk": "Том прибрав свій стіл"
+    },
+    {
+      "en": "We played football yesterday.",
+      "uk": "Учора ми грали у футбол"
+    },
+    {
+      "en": "I tidied my room two hours ago.",
+      "uk": "Я прибрав свою кімнату дві години тому"
+    },
+    {
+      "en": "We visited London in 2020.",
+      "uk": "Ми відвідали Лондон у 2020 році"
+    },
+    {
+      "en": "Tom washed the dishes last Sunday.",
+      "uk": "Том помив посуд минулої неділі"
+    }
+  ]
+}

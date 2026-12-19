@@ -1,0 +1,241 @@
+{
+  "id": "5-6-ii-l2",
+  "title": "Якось у зоопарку",
+  "course": "English Core",
+  "type": "Grammar",
+  "kind": "grammar",
+  "images": false,
+  "rules": [
+    {
+      "title": "Was / Were",
+      "hint": "був / була / було / були",
+      "text": "<b>was</b> — з I, he, she, it<br><b>were</b> — з you, we, they",
+      "examples": [
+        "I was at school on Monday.",
+        "We were at the zoo on Friday."
+      ]
+    },
+    {
+      "title": "Заперечення",
+      "hint": "wasn’t / weren’t",
+      "text": "was + not = <b>wasn’t</b><br>were + not = <b>weren’t</b>",
+      "examples": [
+        "I wasn’t at school on Monday.",
+        "We weren’t at the zoo on Friday."
+      ]
+    },
+    {
+      "title": "Запитання з was / were",
+      "hint": "що стоїть першим?",
+      "text": "<b>Was / Were</b> → підмет → решта речення",
+      "examples": [
+        "Was she at school on Monday?",
+        "Were they at the zoo on Friday?"
+      ]
+    },
+    {
+      "title": "There was / There were",
+      "hint": "що було десь у минулому",
+      "text": "<b>There was</b> — один предмет / одна тварина<br><b>There were</b> — два і більше",
+      "examples": [
+        "There was a giraffe.",
+        "There were two parrots."
+      ]
+    },
+    {
+      "title": "There wasn’t / There weren’t",
+      "hint": "заперечення",
+      "text": "<b>There wasn’t</b> a … — одного не було<br><b>There weren’t any</b> … — кількох не було",
+      "examples": [
+        "There wasn’t a crocodile at the zoo.",
+        "There weren’t any monkeys at the zoo."
+      ]
+    },
+    {
+      "title": "Was there…? / Were there…?",
+      "hint": "запитання",
+      "text": "Ставимо <b>Was / Were</b> на перше місце",
+      "examples": [
+        "Was there a giraffe at the zoo?",
+        "Were there two parrots at the zoo?"
+      ]
+    },
+    {
+      "title": "Watch out!",
+      "hint": "you + were",
+      "text": "<b>you</b> — завжди з <b>were</b>, навіть коли «ти» один<br><b>any</b> — у запереченнях і запитаннях з множиною",
+      "examples": [
+        "You were at the zoo.",
+        "There weren’t any monkeys."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "q": "I ___ at school on Monday.",
+      "options": [
+        "was",
+        "were"
+      ],
+      "a": 0
+    },
+    {
+      "q": "We ___ at the zoo on Friday.",
+      "options": [
+        "were",
+        "was"
+      ],
+      "a": 0
+    },
+    {
+      "q": "You ___ at the zoo yesterday.",
+      "options": [
+        "were",
+        "was"
+      ],
+      "a": 0,
+      "explain": "you — завжди з were"
+    },
+    {
+      "q": "She ___ in the park last Sunday.",
+      "options": [
+        "was",
+        "were"
+      ],
+      "a": 0
+    },
+    {
+      "q": "They ___ at home yesterday.",
+      "options": [
+        "were",
+        "was"
+      ],
+      "a": 0
+    },
+    {
+      "q": "The giraffe ___ very tall.",
+      "options": [
+        "was",
+        "were"
+      ],
+      "a": 0
+    },
+    {
+      "q": "I ___ at school on Monday. I was at home.",
+      "options": [
+        "wasn’t",
+        "weren’t"
+      ],
+      "a": 0
+    },
+    {
+      "q": "We ___ at the zoo on Friday.",
+      "options": [
+        "weren’t",
+        "wasn’t"
+      ],
+      "a": 0,
+      "uk": "Ми не були в зоопарку в п’ятницю"
+    },
+    {
+      "q": "___ she at school on Monday?",
+      "options": [
+        "Was",
+        "Were"
+      ],
+      "a": 0
+    },
+    {
+      "q": "___ they at the zoo on Friday?",
+      "options": [
+        "Were",
+        "Was"
+      ],
+      "a": 0
+    },
+    {
+      "q": "There ___ a giraffe at the zoo.",
+      "options": [
+        "was",
+        "were"
+      ],
+      "a": 0
+    },
+    {
+      "q": "There ___ two parrots at the zoo.",
+      "options": [
+        "were",
+        "was"
+      ],
+      "a": 0
+    },
+    {
+      "q": "There ___ a crocodile at the zoo.",
+      "options": [
+        "wasn’t",
+        "weren’t"
+      ],
+      "a": 0,
+      "uk": "У зоопарку не було крокодила"
+    },
+    {
+      "q": "There weren’t ___ monkeys at the zoo.",
+      "options": [
+        "any",
+        "a"
+      ],
+      "a": 0,
+      "explain": "any — у запереченнях з множиною"
+    },
+    {
+      "q": "___ there a lion at the zoo?",
+      "options": [
+        "Was",
+        "Were"
+      ],
+      "a": 0
+    },
+    {
+      "q": "___ there any snakes at the zoo?",
+      "options": [
+        "Were",
+        "Was"
+      ],
+      "a": 0
+    }
+  ],
+  "sentences": [
+    {
+      "en": "I was at school on Monday.",
+      "uk": "Я був у школі в понеділок"
+    },
+    {
+      "en": "We were at the zoo on Friday.",
+      "uk": "Ми були в зоопарку в п’ятницю"
+    },
+    {
+      "en": "There was a giraffe.",
+      "uk": "Там був жираф"
+    },
+    {
+      "en": "There were two parrots.",
+      "uk": "Там були дві папуги"
+    },
+    {
+      "en": "There wasn’t a crocodile at the zoo.",
+      "uk": "У зоопарку не було крокодила"
+    },
+    {
+      "en": "There weren’t any monkeys at the zoo.",
+      "uk": "У зоопарку не було мавп"
+    },
+    {
+      "en": "Was she at school on Monday?",
+      "uk": "Вона була в школі в понеділок?"
+    },
+    {
+      "en": "Were there two parrots at the zoo?",
+      "uk": "У зоопарку були дві папуги?"
+    }
+  ]
+}

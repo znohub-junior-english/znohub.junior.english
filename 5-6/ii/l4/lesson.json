@@ -1,0 +1,194 @@
+{
+  "id": "5-6-ii-l4",
+  "title": "Неймовірні пригоди в зоопарку",
+  "course": "English Core",
+  "type": "Speaking",
+  "kind": "grammar",
+  "images": false,
+  "rules": [
+    {
+      "title": "Short answers",
+      "hint": "короткі відповіді",
+      "text": "У короткій відповіді повторюємо слова з питання",
+      "examples": [
+        "Were you at the zoo last year? Yes, I was.",
+        "Was your visit to the zoo fun? No, it wasn’t."
+      ]
+    },
+    {
+      "title": "Were there…?",
+      "hint": "короткі відповіді",
+      "text": "<b>Were there…?</b> → Yes, <b>there were</b> / No, <b>there weren’t</b>",
+      "examples": [
+        "Were there any dangerous animals? Yes, there were.",
+        "Were there many people at the zoo? No, there weren’t."
+      ]
+    },
+    {
+      "title": "There was a / There were",
+      "hint": "які там були тварини?",
+      "text": "<b>There was a</b> + одна тварина<br><b>There were</b> 2 / some / a lot of + кілька тварин",
+      "examples": [
+        "There was a lion.",
+        "There were a lot of horses."
+      ]
+    },
+    {
+      "title": "There wasn’t a / There weren’t any",
+      "hint": "тварини, яких не було",
+      "text": "<b>There wasn’t a</b> + одна тварина<br><b>There weren’t any</b> + тварини",
+      "examples": [
+        "There wasn’t a hippo.",
+        "There weren’t any lions."
+      ]
+    },
+    {
+      "title": "What were the animals like?",
+      "hint": "якими були тварини?",
+      "text": "Тварина + <b>was</b> + прикметник",
+      "examples": [
+        "The crocodile was dangerous.",
+        "The bear was huge.",
+        "The parrot was clever."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "q": "Were you at the zoo last year? — Yes, I ___.",
+      "options": [
+        "was",
+        "were",
+        "am"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Was your visit to the zoo fun? — No, it ___.",
+      "options": [
+        "wasn’t",
+        "weren’t",
+        "isn’t"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Were there any dangerous animals? — Yes, there ___.",
+      "options": [
+        "were",
+        "was",
+        "are"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Were there many people at the zoo? — No, there ___.",
+      "options": [
+        "weren’t",
+        "wasn’t",
+        "aren’t"
+      ],
+      "a": 0
+    },
+    {
+      "q": "There ___ a lion.",
+      "options": [
+        "was",
+        "were"
+      ],
+      "a": 0
+    },
+    {
+      "q": "There were ___ horses.",
+      "options": [
+        "a lot of",
+        "a"
+      ],
+      "a": 0
+    },
+    {
+      "q": "There wasn’t ___ hippo.",
+      "options": [
+        "a",
+        "any"
+      ],
+      "a": 0
+    },
+    {
+      "q": "There weren’t ___ lions.",
+      "options": [
+        "any",
+        "a"
+      ],
+      "a": 0
+    },
+    {
+      "q": "The crocodile ___ dangerous.",
+      "options": [
+        "was",
+        "were"
+      ],
+      "a": 0
+    },
+    {
+      "q": "The bear was ___.",
+      "options": [
+        "huge",
+        "a huge"
+      ],
+      "a": 0,
+      "uk": "Ведмідь був величезним"
+    },
+    {
+      "q": "What were the animals ___?",
+      "options": [
+        "like",
+        "love"
+      ],
+      "a": 0,
+      "explain": "What were the animals like? — «Якими були тварини?»"
+    },
+    {
+      "q": "The parrot ___ clever.",
+      "options": [
+        "was",
+        "were"
+      ],
+      "a": 0
+    }
+  ],
+  "sentences": [
+    {
+      "en": "Yes, I was.",
+      "uk": "Так, був"
+    },
+    {
+      "en": "No, there weren’t.",
+      "uk": "Ні, не було"
+    },
+    {
+      "en": "There was a lion.",
+      "uk": "Там був лев"
+    },
+    {
+      "en": "There were a lot of horses.",
+      "uk": "Там було багато коней"
+    },
+    {
+      "en": "There wasn’t a hippo.",
+      "uk": "Там не було бегемота"
+    },
+    {
+      "en": "There weren’t any lions.",
+      "uk": "Там не було левів"
+    },
+    {
+      "en": "The crocodile was dangerous.",
+      "uk": "Крокодил був небезпечним"
+    },
+    {
+      "en": "What were the animals like?",
+      "uk": "Якими були тварини?"
+    }
+  ]
+}

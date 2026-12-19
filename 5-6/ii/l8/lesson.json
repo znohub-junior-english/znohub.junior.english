@@ -1,0 +1,207 @@
+{
+  "id": "5-6-ii-l8",
+  "title": "Де я був і що взяв із собою?",
+  "course": "English Core",
+  "type": "Speaking",
+  "kind": "grammar",
+  "images": false,
+  "rules": [
+    {
+      "title": "Where do you go to…?",
+      "hint": "куди ти ходиш, щоб…?",
+      "text": "I go to the + місце + to + дія",
+      "examples": [
+        "I go to the shopping centre to buy clothes.",
+        "I go to the hospital to see a doctor."
+      ]
+    },
+    {
+      "title": "I visited … last month",
+      "hint": "які місця ти відвідав?",
+      "text": "Минулий час: <b>visited</b><br>I go — зазвичай, I visited — у минулому",
+      "examples": [
+        "I visited the cinema and the ice rink last month."
+      ]
+    },
+    {
+      "title": "What did you do last weekend?",
+      "hint": "що ти робив минулих вихідних?",
+      "text": "Last weekend I <b>played</b> / <b>watched</b> / <b>visited</b> …<br>skate → <b>skated</b>: дієслово на e — додаємо лише -d",
+      "examples": [
+        "Max skated at the ice rink.",
+        "Max watched a film at the cinema."
+      ]
+    },
+    {
+      "title": "What is it?",
+      "hint": "що це?",
+      "text": "Описуємо річ у минулому часі",
+      "examples": [
+        "I used this on the bus yesterday. — bus pass",
+        "I opened the door of my house with these. — keys"
+      ]
+    },
+    {
+      "title": "I have got / There is / There are",
+      "hint": "що є в твоїй сумці?",
+      "text": "<b>I have got</b> — у мене є<br><b>There is a</b> — є (одна річ)<br><b>There are</b> — є (кілька речей)<br><b>this</b> — одна річ, <b>these</b> — кілька",
+      "examples": [
+        "I have got a phone and keys.",
+        "There is a passport in my bag.",
+        "There are headphones in my bag."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "q": "I go to the ___ to buy clothes and accessories.",
+      "options": [
+        "shopping centre",
+        "hospital",
+        "aquarium"
+      ],
+      "a": 0
+    },
+    {
+      "q": "I go to the ___ to see fish and sea creatures.",
+      "options": [
+        "aquarium",
+        "car park",
+        "post office"
+      ],
+      "a": 0
+    },
+    {
+      "q": "I go to the ___ to see a doctor.",
+      "options": [
+        "hospital",
+        "cinema",
+        "skate park"
+      ],
+      "a": 0
+    },
+    {
+      "q": "I ___ the cinema and the ice rink last month.",
+      "options": [
+        "visited",
+        "visit",
+        "go"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Max ___ at the ice rink.",
+      "options": [
+        "skated",
+        "skateed",
+        "skate"
+      ],
+      "a": 0,
+      "explain": "дієслово вже закінчується на e — додаємо лише -d"
+    },
+    {
+      "q": "Max ___ a film at the cinema.",
+      "options": [
+        "watched",
+        "watch",
+        "watchd"
+      ],
+      "a": 0
+    },
+    {
+      "q": "Max ___ football with friends.",
+      "options": [
+        "played",
+        "plaied",
+        "play"
+      ],
+      "a": 0
+    },
+    {
+      "q": "I used this on the bus yesterday. What is it?",
+      "options": [
+        "a bus pass",
+        "a passport",
+        "keys"
+      ],
+      "a": 0
+    },
+    {
+      "q": "I showed this at the airport last summer. What is it?",
+      "options": [
+        "a passport",
+        "headphones",
+        "a phone"
+      ],
+      "a": 0
+    },
+    {
+      "q": "I opened the door of my house with ___.",
+      "options": [
+        "these",
+        "this"
+      ],
+      "a": 0,
+      "explain": "these — про кілька (these keys)"
+    },
+    {
+      "q": "I ___ a phone and keys.",
+      "options": [
+        "have got",
+        "has got"
+      ],
+      "a": 0
+    },
+    {
+      "q": "There ___ a passport in my bag.",
+      "options": [
+        "is",
+        "are"
+      ],
+      "a": 0
+    },
+    {
+      "q": "There ___ headphones in my bag.",
+      "options": [
+        "are",
+        "is"
+      ],
+      "a": 0,
+      "explain": "headphones — завжди множина"
+    }
+  ],
+  "sentences": [
+    {
+      "en": "I go to the hospital to see a doctor.",
+      "uk": "Я йду до лікарні, щоб побачити лікаря"
+    },
+    {
+      "en": "I visited the cinema last month.",
+      "uk": "Минулого місяця я відвідав кінотеатр"
+    },
+    {
+      "en": "Max skated at the ice rink.",
+      "uk": "Макс катався на ковзанах на ковзанці"
+    },
+    {
+      "en": "Max walked his dog in the park.",
+      "uk": "Макс вигулював собаку в парку"
+    },
+    {
+      "en": "Last weekend I played football.",
+      "uk": "Минулих вихідних я грав у футбол"
+    },
+    {
+      "en": "I have got a phone and keys.",
+      "uk": "У мене є телефон і ключі"
+    },
+    {
+      "en": "There is a passport in my bag.",
+      "uk": "У моїй сумці є паспорт"
+    },
+    {
+      "en": "There are headphones in my bag.",
+      "uk": "У моїй сумці є навушники"
+    }
+  ]
+}

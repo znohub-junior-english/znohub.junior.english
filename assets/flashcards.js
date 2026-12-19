@@ -22,6 +22,8 @@ function fail(){
 fetch('lesson.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(data){
   shell(data);
   var IMG={};
+  if(data.imgShape==='wide')root.classList.add('fc-wide');
+  if(data.kind==='grammar'){runGrammar(data);return}
   if(data.images!==false)data.words.forEach(function(w){IMG[w.id]='img/'+(w.img||w.id+'.jpg')});
   run(data,IMG);
 }).catch(fail);
@@ -371,6 +373,135 @@ function matchGame(){
   draw();
 }
 
+home();
+}
+
+/* grammar and speaking lessons: rule cards, a multiple-choice test, sentence building */
+function runGrammar(DATA){
+const NB='\u00a0';
+const app=document.getElementById('app');
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const K_BEST='znohub-junior-'+DATA.id+'-best';
+function setBest(mode,s,t){const b=store.get(K_BEST,{});const p=b[mode];if(!p||s/t>p.s/p.t){b[mode]={s:s,t:t};store.set(K_BEST,b)}}
+const canSpeak='speechSynthesis' in window;
+function speak(t){try{if(!canSpeak)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/<[^>]+>/g,''));u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 010 6M18 6.5a8 8 0 010 11"/></svg>';
+const BACK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+const star=on=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z" fill="${on?'#0C00FF':'#E2E0FF'}"/></svg>`;
+const spk=(t)=>canSpeak?`<button type="button" class="speak" data-say="${t.replace(/<[^>]+>/g,'').replace(/"/g,'&quot;')}" aria-label="Послухати">${SPK}</button>`:'';
+function bindSay(r){$$('[data-say]',r).forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();speak(b.dataset.say)}))}
+function show(h){app.innerHTML=h;window.scrollTo({top:0})}
+function topbar(t,right){return `<div class="topbar"><button type="button" class="btn small" id="toMenu">${BACK}Меню</button><div class="t">${t}</div>${right?`<div class="count">${right}</div>`:''}</div>`}
+function bindMenu(){const b=$('#toMenu');if(b)b.addEventListener('click',home)}
+const RULES=DATA.rules||[],QS=DATA.questions||[],SENT=DATA.sentences||[];
+const MODES=[];
+if(RULES.length)MODES.push({id:'rules',title:'Картки-правила',desc:'Переверни картку й повтори правило з прикладом'});
+if(QS.length)MODES.push({id:'test',title:'Тест',desc:'Обери правильний варіант у кожному реченні'});
+if(SENT.length)MODES.push({id:'build',title:'Збери речення',desc:'Склади англійське речення зі слів'});
+function stars(p){return p===1?3:p>=.7?2:p>=.4?1:0}
+function msgFor(p){return p===1?'Без жодної помилки!':p>=.7?'Дуже добре! Повтори помилки, і наступного разу буде без жодної':p>=.4?'Непогано! Повтори помилки й спробуй ще раз':'Це лише початок. Повтори правила й спробуй ще раз'}
+function home(){
+  try{if(canSpeak)speechSynthesis.cancel()}catch(e){}
+  const best=store.get(K_BEST,{});
+  show(`<a class="linkbtn" href="../" style="display:inline-block;margin-bottom:12px">← До списку уроків</a>
+    <p class="lead">${DATA.lead||'Повтори правила з уроку, а потім перевір себе.'}</p>
+    <div class="modes">${MODES.map((m,i)=>{const b=best[m.id];return `<button type="button" class="mode" data-mode="${m.id}"><span class="num">${i+1}</span><span><h2>${m.title}</h2><p>${m.desc}</p>${b?`<span class="best">Найкращий результат: ${b.s} з${NB}${b.t}</span>`:''}</span></button>`}).join('')}</div>`);
+  $$('[data-mode]').forEach(b=>b.addEventListener('click',()=>({rules:rules,test:()=>test(shuffle(QS).slice(0,Math.min(10,QS.length))),build:()=>build(shuffle(SENT).slice(0,Math.min(8,SENT.length)))})[b.dataset.mode]()));
+}
+function rules(){
+  let i=0;
+  function card(){
+    const r=RULES[i];
+    show(`${topbar('Картки-правила',`${i+1} з${NB}${RULES.length}`)}
+      <div class="bar" style="margin-bottom:20px"><i style="width:${(i+1)/RULES.length*100}%"></i></div>
+      <div class="flip rule" id="flip"><div class="flip-btn" id="flipBtn" role="button" tabindex="0" aria-label="Перевернути картку">
+        <div class="face front text"><div class="w">${r.title}</div>${r.hint?`<div class="rh">${r.hint}</div>`:''}<span class="hint">Натисни, щоб перевернути</span></div>
+        <div class="face back"><div class="rt">${r.text}</div>${(r.examples||[]).map(x=>`<div class="rx">${x}</div>`).join('')}${r.examples&&r.examples.length?spk(r.examples.join('. ')):''}</div>
+      </div></div>
+      <div class="flip-actions">
+        <button type="button" class="btn" id="prev"${i?'':' disabled'}>Назад</button>
+        <button type="button" class="btn primary" id="next">${i<RULES.length-1?'Далі':'До тесту'}</button>
+      </div>`);
+    bindMenu();bindSay(app);
+    const f=()=>$('#flip').classList.toggle('flipped');
+    $('#flipBtn').addEventListener('click',f);
+    $('#flipBtn').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}});
+    $('#prev').addEventListener('click',()=>{i--;card()});
+    $('#next').addEventListener('click',()=>{if(i<RULES.length-1){i++;card()}else if(QS.length)test(shuffle(QS).slice(0,Math.min(10,QS.length)));else home()});
+  }
+  card();
+}
+function result(title,score,total,missedHtml,retry,again,mode,isRetry){
+  if(!isRetry)setBest(mode,score,total);
+  const p=score/total,s=stars(p);
+  show(`${topbar(title)}<div class="res"><div class="stars" aria-label="${s} з 3 зірок">${[0,1,2].map(n=>star(n<s)).join('')}</div>
+    <div class="score">${score}<small> з${NB}${total}</small></div><p class="msg">${msgFor(p)}</p>${missedHtml}
+    <div class="row">${retry?'<button type="button" class="btn primary" id="retry">Повторити помилки</button>':''}
+    <button type="button" class="btn${retry?'':' primary'}" id="again">Пройти ще раз</button><button type="button" class="btn" id="menu2">До меню</button></div></div>`);
+  bindMenu();
+  if(retry)$('#retry').addEventListener('click',retry);
+  $('#again').addEventListener('click',again);$('#menu2').addEventListener('click',home);
+}
+function test(list,isRetry){
+  let i=0,score=0;const missed=[];
+  function render(){
+    const q=list[i];const order=shuffle(q.options.map((o,k)=>k));
+    show(`${topbar('Тест'+(isRetry?' · помилки':''),`${i+1} з${NB}${list.length}`)}
+      <div class="bar" style="margin-bottom:18px"><i style="width:${i/list.length*100}%"></i></div>
+      <div class="q"><div class="q-prompt"><div class="ask sent">${q.q.replace('___','<span class="gap">___</span>')}</div>${q.uk?`<div class="uk">${q.uk}</div>`:''}</div>
+      <div class="opts${q.options.some(o=>o.length>14)?' stack':''}">${order.map(k=>`<button type="button" class="opt" data-k="${k}">${q.options[k]}</button>`).join('')}</div><div id="after"></div></div>`);
+    bindMenu();
+    $$('.opt').forEach(b=>b.addEventListener('click',()=>answer(+b.dataset.k)));
+  }
+  function answer(k){
+    const q=list[i];const ok=k===q.a;
+    $$('.opt').forEach(b=>{const n=+b.dataset.k;b.disabled=true;if(n===q.a)b.classList.add('ok');else if(n===k)b.classList.add('no');else b.classList.add('dim')});
+    if(ok)score++;else missed.push(q);
+    const full=q.q.replace('___',`<b>${q.options[q.a]}</b>`);
+    $('#after').innerHTML=`<div class="fb ${ok?'good':'bad'}" role="status"><div class="msg">${ok?'Правильно!':'Не зовсім.'} ${full}${q.explain?`<br><span class="ex">${q.explain}</span>`:''}</div>${spk(full)}</div>
+      <div class="next"><button type="button" class="btn primary" id="nx">${i===list.length-1?'Дивитись результат':'Далі'}</button></div>`;
+    bindSay($('#after'));$('#nx').focus();
+    $('#nx').addEventListener('click',()=>{i++;i<list.length?render():result('Тест',score,list.length,'',missed.length?()=>test(shuffle(missed),true):null,()=>test(shuffle(QS).slice(0,Math.min(10,QS.length))),'test',isRetry)});
+  }
+  render();
+}
+function build(list,isRetry){
+  let i=0,score=0;const missed=[];
+  function render(){
+    const s=list[i];const words=s.en.replace(/[.?!]$/,'').split(' ');const end=(s.en.match(/[.?!]$/)||[''])[0];
+    let pool=shuffle(words.map((w,k)=>({w,k})));
+    if(pool.length>1&&pool.every((p,n)=>p.k===n))pool=pool.slice(1).concat(pool[0]);
+    let picked=[];
+    function draw(){
+      show(`${topbar('Збери речення'+(isRetry?' · помилки':''),`${i+1} з${NB}${list.length}`)}
+        <div class="bar" style="margin-bottom:18px"><i style="width:${i/list.length*100}%"></i></div>
+        <div class="q"><div class="q-prompt"><div class="ask">${s.uk}</div></div>
+        <div class="line" id="line">${picked.length?picked.map((p,n)=>`<button type="button" class="wchip on" data-n="${n}">${p.w}</button>`).join(''):'<span class="ph">Натискай на слова в правильному порядку</span>'}${picked.length?end:''}</div>
+        <div class="wpool">${pool.map((p,n)=>`<button type="button" class="wchip" data-p="${n}"${picked.includes(p)?' disabled':''}>${p.w}</button>`).join('')}</div>
+        <div id="after"></div>
+        <div class="next"><button type="button" class="btn primary" id="check"${picked.length===words.length?'':' disabled'}>Перевірити</button></div></div>`);
+      bindMenu();
+      $$('[data-p]').forEach(b=>b.addEventListener('click',()=>{picked.push(pool[+b.dataset.p]);draw()}));
+      $$('[data-n]').forEach(b=>b.addEventListener('click',()=>{picked.splice(+b.dataset.n,1);draw()}));
+      $('#check').addEventListener('click',check);
+    }
+    function check(){
+      const ok=picked.map(p=>p.w).join(' ')===words.join(' ');
+      if(ok)score++;else missed.push(s);
+      $$('.wchip').forEach(b=>b.disabled=true);$('#check').remove();
+      $('#line').classList.add(ok?'good':'bad');
+      $('#after').innerHTML=`<div class="fb ${ok?'good':'bad'}" role="status"><div class="msg">${ok?'Правильно!':'Не зовсім. Правильно:'} <b>${s.en}</b></div>${spk(s.en)}</div>
+        <div class="next"><button type="button" class="btn primary" id="nx">${i===list.length-1?'Дивитись результат':'Далі'}</button></div>`;
+      bindSay($('#after'));if(ok)speak(s.en);
+      $('#nx').addEventListener('click',()=>{i++;i<list.length?render():result('Збери речення',score,list.length,'',missed.length?()=>build(shuffle(missed),true):null,()=>build(shuffle(SENT).slice(0,Math.min(8,SENT.length))),'build',isRetry)});
+    }
+    draw();
+  }
+  render();
+}
 home();
 }
 })();
