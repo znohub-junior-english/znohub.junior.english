@@ -1,0 +1,104 @@
+{
+    "id": "9-10-ii-l3",
+    "title": "Bin It, Don’t Sink It!",
+    "course": "English Pro",
+    "type": "Vocabulary",
+    "groups": [
+        {
+            "id": "a",
+            "label": "Materials"
+        }
+    ],
+    "words": [
+        {
+            "id": "aluminium",
+            "en": "aluminium",
+            "uk": "алюміній",
+            "group": "a"
+        },
+        {
+            "id": "bamboo",
+            "en": "bamboo",
+            "uk": "бамбук",
+            "group": "a"
+        },
+        {
+            "id": "brick",
+            "en": "brick",
+            "uk": "цегла",
+            "group": "a"
+        },
+        {
+            "id": "cardboard",
+            "en": "cardboard",
+            "uk": "картон",
+            "group": "a"
+        },
+        {
+            "id": "concrete",
+            "en": "concrete",
+            "uk": "бетон",
+            "group": "a"
+        },
+        {
+            "id": "denim",
+            "en": "denim",
+            "uk": "джинсова тканина",
+            "group": "a"
+        },
+        {
+            "id": "foam",
+            "en": "foam",
+            "uk": "піна",
+            "group": "a"
+        },
+        {
+            "id": "iron",
+            "en": "iron",
+            "uk": "залізо",
+            "group": "a"
+        },
+        {
+            "id": "leather",
+            "en": "leather",
+            "uk": "шкіра",
+            "group": "a"
+        },
+        {
+            "id": "nylon",
+            "en": "nylon",
+            "uk": "нейлон",
+            "group": "a"
+        },
+        {
+            "id": "polystyrene",
+            "en": "polystyrene",
+            "uk": "пінопласт",
+            "group": "a"
+        },
+        {
+            "id": "rubber",
+            "en": "rubber",
+            "uk": "гума",
+            "group": "a"
+        },
+        {
+            "id": "sand",
+            "en": "sand",
+            "uk": "пісок",
+            "group": "a"
+        },
+        {
+            "id": "steel",
+            "en": "steel",
+            "uk": "сталь",
+            "group": "a"
+        },
+        {
+            "id": "stone-rock",
+            "en": "stone / rock",
+            "uk": "камінь",
+            "group": "a"
+        }
+    ]
+}

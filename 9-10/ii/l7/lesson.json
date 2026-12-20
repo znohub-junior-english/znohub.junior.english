@@ -1,0 +1,87 @@
+{
+    "id": "9-10-ii-l7",
+    "title": "Art, Music and a Banana on the Wall",
+    "course": "English Pro",
+    "type": "Vocabulary",
+    "groups": [
+        {
+            "id": "a",
+            "label": "Cultural activities"
+        }
+    ],
+    "words": [
+        {
+            "id": "go-to-a-rock-concert",
+            "en": "go to a rock concert",
+            "uk": "піти на рок-концерт",
+            "group": "a"
+        },
+        {
+            "id": "read-a-novel",
+            "en": "read a novel",
+            "uk": "читати роман",
+            "group": "a"
+        },
+        {
+            "id": "act-in-a-school-play",
+            "en": "act in a school play",
+            "uk": "грати в шкільній виставі",
+            "group": "a"
+        },
+        {
+            "id": "visit-an-art-gallery",
+            "en": "visit an art gallery",
+            "uk": "відвідати художню галерею",
+            "group": "a"
+        },
+        {
+            "id": "see-a-musical",
+            "en": "see a musical",
+            "uk": "подивитися мюзикл",
+            "group": "a"
+        },
+        {
+            "id": "listen-to-a-song",
+            "en": "listen to a song",
+            "uk": "слухати пісню",
+            "group": "a"
+        },
+        {
+            "id": "dance-ballet",
+            "en": "dance ballet",
+            "uk": "танцювати балет",
+            "group": "a"
+        },
+        {
+            "id": "sing-in-a-choir",
+            "en": "sing in a choir",
+            "uk": "співати в хорі",
+            "group": "a"
+        },
+        {
+            "id": "paint-a-landscape",
+            "en": "paint a landscape",
+            "uk": "малювати пейзаж",
+            "group": "a"
+        },
+        {
+            "id": "attend-an-exhibition",
+            "en": "attend an exhibition",
+            "uk": "відвідати виставку",
+            "group": "a"
+        },
+        {
+            "id": "binge-watch-a-tv-series",
+            "en": "binge-watch a TV series",
+            "uk": "дивитися серіал запоєм",
+            "group": "a"
+        },
+        {
+            "id": "sing-along-to-a-song",
+            "en": "sing along to a song",
+            "uk": "підспівувати пісні",
+            "group": "a"
+        }
+    ],
+    "images": false
+}

@@ -1,0 +1,86 @@
+{
+        "id": "9-10-ii-l5",
+        "title": "The World of Art",
+        "course": "English Pro",
+        "type": "Vocabulary",
+        "groups": [
+                {
+                        "id": "a",
+                        "label": "Art forms"
+                }
+        ],
+        "words": [
+                {
+                        "id": "ballet",
+                        "en": "ballet",
+                        "uk": "балет",
+                        "group": "a"
+                },
+                {
+                        "id": "opera",
+                        "en": "opera",
+                        "uk": "опера",
+                        "group": "a"
+                },
+                {
+                        "id": "musical",
+                        "en": "musical",
+                        "uk": "мюзикл",
+                        "group": "a"
+                },
+                {
+                        "id": "play",
+                        "en": "play",
+                        "uk": "п’єса, вистава",
+                        "group": "a"
+                },
+                {
+                        "id": "mime",
+                        "en": "mime",
+                        "uk": "пантоміма",
+                        "group": "a"
+                },
+                {
+                        "id": "classical-music",
+                        "en": "classical music",
+                        "uk": "класична музика",
+                        "group": "a"
+                },
+                {
+                        "id": "drawing",
+                        "en": "drawing",
+                        "uk": "малюнок",
+                        "group": "a"
+                },
+                {
+                        "id": "painting",
+                        "en": "painting",
+                        "uk": "картина, живопис",
+                        "group": "a"
+                },
+                {
+                        "id": "sculpture",
+                        "en": "sculpture",
+                        "uk": "скульптура",
+                        "group": "a"
+                },
+                {
+                        "id": "cartoon",
+                        "en": "cartoon",
+                        "uk": "мультфільм",
+                        "group": "a"
+                },
+                {
+                        "id": "novel",
+                        "en": "novel",
+                        "uk": "роман",
+                        "group": "a"
+                },
+                {
+                        "id": "poem",
+                        "en": "poem",
+                        "uk": "вірш",
+                        "group": "a"
+                }
+        ]
+}

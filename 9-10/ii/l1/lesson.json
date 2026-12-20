@@ -1,0 +1,131 @@
+{
+    "id": "9-10-ii-l1",
+    "title": "Don’t Throw It Away!",
+    "course": "English Pro",
+    "type": "Vocabulary",
+    "groups": [
+        {
+            "id": "a",
+            "label": "Environmental problems"
+        },
+        {
+            "id": "b",
+            "label": "Eco do’s"
+        },
+        {
+            "id": "c",
+            "label": "Eco don’ts"
+        }
+    ],
+    "words": [
+        {
+            "id": "air-pollution",
+            "en": "air pollution",
+            "uk": "забруднення повітря",
+            "group": "a"
+        },
+        {
+            "id": "plastic-waste",
+            "en": "plastic waste",
+            "uk": "пластикові відходи",
+            "group": "a"
+        },
+        {
+            "id": "deforestation",
+            "en": "deforestation",
+            "uk": "вирубка лісів",
+            "group": "a"
+        },
+        {
+            "id": "global-warming",
+            "en": "global warming",
+            "uk": "глобальне потепління",
+            "group": "a"
+        },
+        {
+            "id": "give-up-plastic",
+            "en": "give up plastic",
+            "uk": "відмовитися від пластику",
+            "group": "b"
+        },
+        {
+            "id": "look-after-the-environment",
+            "en": "look after the environment",
+            "uk": "піклуватися про довкілля",
+            "group": "b"
+        },
+        {
+            "id": "reduce-pollution",
+            "en": "reduce pollution",
+            "uk": "зменшувати забруднення",
+            "group": "b"
+        },
+        {
+            "id": "recycle-waste",
+            "en": "recycle waste",
+            "uk": "переробляти відходи",
+            "group": "b"
+        },
+        {
+            "id": "save-water",
+            "en": "save water",
+            "uk": "заощаджувати воду",
+            "group": "b"
+        },
+        {
+            "id": "plant-trees",
+            "en": "plant trees",
+            "uk": "садити дерева",
+            "group": "b"
+        },
+        {
+            "id": "mend",
+            "en": "mend",
+            "uk": "лагодити, ремонтувати",
+            "group": "b"
+        },
+        {
+            "id": "reuse",
+            "en": "reuse",
+            "uk": "використовувати повторно",
+            "group": "b"
+        },
+        {
+            "id": "repurpose",
+            "en": "repurpose",
+            "uk": "знайти речі нове застосування",
+            "group": "b"
+        },
+        {
+            "id": "cut-down-trees",
+            "en": "cut down trees",
+            "uk": "вирубувати дерева",
+            "group": "c"
+        },
+        {
+            "id": "destroy-forests",
+            "en": "destroy forests",
+            "uk": "знищувати ліси",
+            "group": "c"
+        },
+        {
+            "id": "pollute",
+            "en": "pollute",
+            "uk": "забруднювати",
+            "group": "c"
+        },
+        {
+            "id": "throw-away",
+            "en": "throw away",
+            "uk": "викидати",
+            "group": "c"
+        },
+        {
+            "id": "send-rubbish-to-landfill",
+            "en": "send rubbish to landfill",
+            "uk": "відправляти сміття на звалище",
+            "group": "c"
+        }
+    ],
+    "images": false
+}

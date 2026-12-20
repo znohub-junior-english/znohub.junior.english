@@ -1,1 +1,165 @@
-{"levels":[{"id":"5-6","title":"English Core","sublevels":[{"id":"i","title":"Підрівень I","lessons":[]},{"id":"ii","title":"Підрівень II","lessons":[{"id":"l1","title":"У світі хвостів і лап","type":"Vocabulary"},{"id":"l2","title":"Якось у зоопарку","type":"Grammar"},{"id":"l3","title":"Милий чи небезпечний?","type":"Vocabulary"},{"id":"l4","title":"Неймовірні пригоди в зоопарку","type":"Speaking"},{"id":"l5","title":"Моє місто — мої правила!","type":"Vocabulary"},{"id":"l6","title":"День, коли Том усе прибрав","type":"Grammar"},{"id":"l7","title":"Що у твоїй сумці?","type":"Vocabulary"},{"id":"l8","title":"Де я був і що взяв із собою?","type":"Speaking"}]}]},{"id":"7-8","title":"English Plus","sublevels":[{"id":"i","title":"Підрівень I","lessons":[]},{"id":"ii","title":"Підрівень II","lessons":[{"id":"l1","title":"Mix, Pour, Freeze!","type":"Vocabulary"},{"id":"l2","title":"Where Does the Chocolate Go?","type":"Grammar"},{"id":"l3","title":"Pack It Up!","type":"Vocabulary"},{"id":"l4","title":"How Things Are Made","type":"Speaking"},{"id":"l5","title":"Detective Cat Solves the Case","type":"Vocabulary"},{"id":"l6","title":"It Was Done… But By Whom?","type":"Grammar"},{"id":"l7","title":"What’s a Real Crime?","type":"Vocabulary"},{"id":"l8","title":"Crime Scene: What Was Taken?","type":"Speaking"}]}]},{"id":"9-10","title":"English Pro","sublevels":[{"id":"i","title":"Підрівень I","lessons":[]},{"id":"ii","title":"Підрівень II","lessons":[]}]}]}
+{
+    "levels": [
+        {
+            "id": "5-6",
+            "title": "English Core",
+            "sublevels": [
+                {
+                    "id": "i",
+                    "title": "Підрівень I",
+                    "lessons": []
+                },
+                {
+                    "id": "ii",
+                    "title": "Підрівень II",
+                    "lessons": [
+                        {
+                            "id": "l1",
+                            "title": "У світі хвостів і лап",
+                            "type": "Vocabulary"
+                        },
+                        {
+                            "id": "l2",
+                            "title": "Якось у зоопарку",
+                            "type": "Grammar"
+                        },
+                        {
+                            "id": "l3",
+                            "title": "Милий чи небезпечний?",
+                            "type": "Vocabulary"
+                        },
+                        {
+                            "id": "l4",
+                            "title": "Неймовірні пригоди в зоопарку",
+                            "type": "Speaking"
+                        },
+                        {
+                            "id": "l5",
+                            "title": "Моє місто — мої правила!",
+                            "type": "Vocabulary"
+                        },
+                        {
+                            "id": "l6",
+                            "title": "День, коли Том усе прибрав",
+                            "type": "Grammar"
+                        },
+                        {
+                            "id": "l7",
+                            "title": "Що у твоїй сумці?",
+                            "type": "Vocabulary"
+                        },
+                        {
+                            "id": "l8",
+                            "title": "Де я був і що взяв із собою?",
+                            "type": "Speaking"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "7-8",
+            "title": "English Plus",
+            "sublevels": [
+                {
+                    "id": "i",
+                    "title": "Підрівень I",
+                    "lessons": []
+                },
+                {
+                    "id": "ii",
+                    "title": "Підрівень II",
+                    "lessons": [
+                        {
+                            "id": "l1",
+                            "title": "Mix, Pour, Freeze!",
+                            "type": "Vocabulary"
+                        },
+                        {
+                            "id": "l2",
+                            "title": "Where Does the Chocolate Go?",
+                            "type": "Grammar"
+                        },
+                        {
+                            "id": "l3",
+                            "title": "Pack It Up!",
+                            "type": "Vocabulary"
+                        },
+                        {
+                            "id": "l4",
+                            "title": "How Things Are Made",
+                            "type": "Speaking"
+                        },
+                        {
+                            "id": "l5",
+                            "title": "Detective Cat Solves the Case",
+                            "type": "Vocabulary"
+                        },
+                        {
+                            "id": "l6",
+                            "title": "It Was Done… But By Whom?",
+                            "type": "Grammar"
+                        },
+                        {
+                            "id": "l7",
+                            "title": "What’s a Real Crime?",
+                            "type": "Vocabulary"
+                        },
+                        {
+                            "id": "l8",
+                            "title": "Crime Scene: What Was Taken?",
+                            "type": "Speaking"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "9-10",
+            "title": "English Pro",
+            "sublevels": [
+                {
+                    "id": "i",
+                    "title": "Підрівень I",
+                    "lessons": []
+                },
+                {
+                    "id": "ii",
+                    "title": "Підрівень II",
+                    "lessons": [
+                        {
+                            "id": "l1",
+                            "title": "Don’t Throw It Away!",
+                            "type": "Vocabulary"
+                        },
+                        {
+                            "id": "l2",
+                            "title": "The Planet Needs to Be Saved!",
+                            "type": "Grammar"
+                        },
+                        {
+                            "id": "l4",
+                            "title": "Trash or Treasure?",
+                            "type": "Speaking"
+                        },
+                        {
+                            "id": "l6",
+                            "title": "Am I Allowed to Touch It?",
+                            "type": "Grammar"
+                        },
+                        {
+                            "id": "l7",
+                            "title": "Art, Music and a Banana on the Wall",
+                            "type": "Vocabulary"
+                        },
+                        {
+                            "id": "l8",
+                            "title": "Culture Talk",
+                            "type": "Speaking"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
