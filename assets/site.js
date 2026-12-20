@@ -1,3 +1,4 @@
+(function(){try{var l=document.createElement('link');l.rel='icon';l.type='image/svg+xml';l.href=new URL('favicon.svg',document.currentScript.src).href;document.head.appendChild(l)}catch(e){}})();
 (function(){
 var BRAND={logo:new URL('logo.png',document.currentScript.src).href,arrow:new URL('arrow.png',document.currentScript.src).href};
 var script=document.currentScript;

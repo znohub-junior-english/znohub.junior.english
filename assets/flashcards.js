@@ -1,3 +1,4 @@
+(function(){try{var l=document.createElement('link');l.rel='icon';l.type='image/svg+xml';l.href=new URL('favicon.svg',document.currentScript.src).href;document.head.appendChild(l)}catch(e){}})();
 /* znohub.junior · interactive flashcards engine
    One engine for every lesson. A lesson folder holds index.html, lesson.json and img/<word id>.jpg (one picture per word). */
 (function(){
