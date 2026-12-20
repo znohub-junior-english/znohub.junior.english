@@ -138,9 +138,19 @@
                             "type": "Grammar"
                         },
                         {
+                            "id": "l3",
+                            "title": "Bin It, Don’t Sink It!",
+                            "type": "Vocabulary"
+                        },
+                        {
                             "id": "l4",
                             "title": "Trash or Treasure?",
                             "type": "Speaking"
+                        },
+                        {
+                            "id": "l5",
+                            "title": "The World of Art",
+                            "type": "Vocabulary"
                         },
                         {
                             "id": "l6",
